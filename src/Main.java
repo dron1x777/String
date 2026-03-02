@@ -1,3 +1,8 @@
+import Model.House;
+import Model.enums.HouseTye;
+import Service.ServiceImpl.HouseServiceImpl;
+
+import java.time.LocalDate;
 import java.util.Scanner;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
@@ -5,58 +10,69 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        HouseServiceImpl houseServiceImpl = new HouseServiceImpl();
+        long houseID = 0;
+        String address = "";
+        double price = 0;
+        int rooms = 0;
 
-        try {
-
-            System.out.println("Выберите фигуру: 1 - Параллелепипед, 2 - Цилиндр");
+        while (true) {
+            getMenu();
+            System.out.print("Enter choice: ");
             int choice = scanner.nextInt();
-
-            if (choice == 1) {
-
-                System.out.println("Введите длину:");
-                double length = scanner.nextDouble();
-
-                System.out.println("Введите ширину:");
-                double width = scanner.nextDouble();
-
-                System.out.println("Введите высоту:");
-                double height = scanner.nextDouble();
-
-                if (length <= 0 || width <= 0 || height <= 0) {
-                    throw new WrongDescription("Параметры не могут быть отрицательными или равными 0");
-                }
-
-                Parallelepiped p = new Parallelepiped(length, width, height);
-
-                p.getP();
-                p.getS();
-
-            } else if (choice == 2) {
-
-                System.out.println("Введите радиус:");
-                double radius = scanner.nextDouble();
-
-                System.out.println("Введите высоту:");
-                double height = scanner.nextDouble();
-
-                if (radius <= 0 || height <= 0) {
-                    throw new WrongDescription("Параметры не могут быть отрицательными или равными 0");
-                }
-
-                Cylinder c = new Cylinder(radius, height);
-
-                c.getP();
-                c.getS();
-
-            } else {
-                throw new WrongDescription("Неверный выбор фигуры");
+            switch (choice) {
+                case 1:
+                    System.out.println("Enter house ID: ");
+                     houseID = scanner.nextLong();
+                    System.out.println("Enter house address: ");
+                     address = scanner.next();
+                    System.out.println("Enter house rooms: ");
+                     rooms = scanner.nextInt();
+                    System.out.println("Enter house price: ");
+                     price = scanner.nextDouble();
+                    System.out.println("Enter house type (APARTMENT, VILLA, COTTAGE):");
+                    HouseTye type = HouseTye.valueOf(scanner.next().toUpperCase());
+                    House house = new House(houseID, address, rooms, price, type);
+                    houseServiceImpl.createHouse(house);
+                    break;
+                case 2:
+                    System.out.println("Enter house ID: ");
+                     houseID = scanner.nextLong();
+                    System.out.println("Enter house address: ");
+                     address = scanner.next();
+                    System.out.println("Enter house rooms: ");
+                     rooms = scanner.nextInt();
+                    System.out.println("Enter house price: ");
+                     price = scanner.nextDouble();
+                    System.out.println("Enter house type (APARTMENT, VILLA, COTTAGE):");
+                    HouseTye type1 = HouseTye.valueOf(scanner.next().toUpperCase());
+                     House house1 = new House(houseID,address, rooms, price, type1);
+                     houseServiceImpl.updateHouse(house1, houseID);
+                     break;
+                case 3:
+                    System.out.println("Enter house ID: ");
+                    houseID = scanner.nextLong();
+                    houseServiceImpl.deleteHouseByld( houseID);
+                    break;
+                case 4:
+                    System.out.println("Enter house ID: ");
+                    houseID = scanner.nextLong();
+                    houseServiceImpl.getHouseByld( houseID);
+                    break;
+                case 5:
+                    houseServiceImpl.getHouseByHouseType(HouseTye.COTTAGE);
+                default:
+                    System.out.println("Wrong choice");
             }
-
-        } catch (WrongDescription e) {
-            System.out.println("Ошибка: " + e.getMessage());
-        } catch (Exception e) {
-            System.out.println("Ошибка: введены некорректные данные (возможно, буквы вместо числа)");
         }
-
+    }
+    public static void getMenu() {
+        System.out.println("""
+                menu:
+                1. create House
+                2. update House
+                3. delete House by byld
+                4. get house by byld
+                5. get house by type""");
     }
 }
